@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABB CBS Web Map</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+    <!-- Leaflet.draw CSS (Head etiketinin içine, diğer css'lerin altına ekleyin) -->
+  <link rel="stylesheet" href="https://cloudflare.com" />
+
+  <!-- Leaflet.draw JS (Body etiketinin en altına, Leaflet.js'in altına ekleyin) -->
+  <script src="https://cloudflare.com"></script>
+
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="imar_plan.css" />
+  <link rel="stylesheet" href="parselasyon_plan.css" />
+  <link rel="stylesheet" href="parsel_sorgu.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <header class="top-bar">
+      <a
+        href="https://www.ankara.bel.tr/"
+        target="_blank"
+        class="title-box"
+      >
+        Ankara Büyükşehir Belediyesi - CBS Şube Müdürlüğü
+      </a>
+
+      <div class="top-right">
+        <button id="basemapToggle" class="basemap-icon-btn" title="Basemap Seç">
+          🗺️
+        </button>
+
+        <div id="basemapPanel" class="basemap-panel hidden">
+          <button class="basemap-item" data-map="osm">OpenStreetMap</button>
+          <button class="basemap-item" data-map="satellite">Esri Satellite</button>
+          <button class="basemap-item" data-map="dark">Carto Dark</button>
+          <button class="basemap-item" data-map="light">Carto Light</button>
+        </div>
+      </div>
+    </header>
+
+    <aside class="left-toolbar">
+      <button id="locateBtn" class="tool-btn" title="Konumumu Bul">📍</button>
+      <button id="wfsBtn" class="tool-btn" title="WFS Liste">📋</button>
+    </aside>
+
+   <div id="wfsPanel" class="wfs-panel hidden">
+  <div class="wfs-panel-header">
+    <div class="wfs-panel-title">
+      📖 Askıdaki Planları Sorgulama
+    </div>
+    <div class="wfs-panel-actions">
+      <button id="closeWfsPanel" class="panel-action-btn">✖</button>
+    </div>
+  </div>
+
+  <div class="wfs-tabs">
+    <button class="wfs-tab active">🏠 İmar Planları</button>
+    <button class="wfs-tab">🗺️ Parselasyon Planları</button>
+    <button class="wfs-tab">👤 Parsel Sorgula</button>
+  </div>
+
+  <div class="wfs-section-title">📖 WFS Veri Listesi</div>
+
+  <div class="wfs-panel-body">
+    <button id="loadWfsBtn" class="load-wfs-btn">Verileri Yükle</button>
+    <ul id="wfsList" class="wfs-list"></ul>
+  </div>
+</div>
+
+    <main class="map-wrapper">
+      <div id="map"></div>
+    </main>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="main.js"></script>
+  <script src="imar_plan.js"></script>
+  <script src="parselasyon_plan.js"></script>
+  <script src="parsel_sorgu.js"></script>
+</body>
+</html>
